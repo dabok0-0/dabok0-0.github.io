@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Redirecting...</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // === 설문 링크 설정 ===
+    const formA = "https://docs.google.com/forms/d/e/1FAIpQLSfGIRzCIz185TNd0PQYw2JAhAFdRWf-87fekHYVMv_ugqPDkg/viewform?usp=dialog"; // A 폼 링크
+    const formB = "https://docs.google.com/forms/d/e/1FAIpQLSdJF8NsJOnzOC2q1V6yDxEK2nWQx6iUAcCQeYkQ2lb76p31zw/viewform?usp=publish-editor"; // B 폼 링크
+
+    // === 50:50 랜덤 분할 ===
+    const random = Math.random();
+    const target = random < 0.5 ? formA : formB;
+
+    // === 즉시 리다이렉트 ===
+    window.location.replace(target);
+  </script>
+</head>
+<body>
+  <p>Redirecting to survey... If not redirected, <a href="#" id="link">click here</a>.</p>
+  <script>
+    const random2 = Math.random();
+    const linkTarget = random2 < 0.5 ? formA : formB;
+    document.getElementById("link").href = linkTarget;
+  </script>
+</body>
+</html>
